@@ -18,14 +18,15 @@ def predict():
         data = request.json.get("features")
 
         if data is None:
-            return jsonify({"error": "No features provided"})
+            return jsonify({"error": "No features provided"}), 400
 
         data = np.array(data)
 
-        # SINGLE or MULTIPLE
+        # SINGLE or MULTIPLE input handling
         if data.ndim == 1:
             data = data.reshape(1, -1)
 
+        # scale + predict
         data = scaler.transform(data)
         predictions = model.predict(data)
 
@@ -34,6 +35,9 @@ def predict():
         })
 
     except Exception as e:
-        return jsonify({"error": str(e)})
+        return jsonify({"error": str(e)}), 500
 
-app.run(host="0.0.0.0", port=5000)
+
+# IMPORTANT: Render uses gunicorn, so app.run is NOT needed
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
