@@ -1,6 +1,5 @@
 flask
 numpy
-scikit-learn
-xgboost
 joblib
-pandas
+scikit-learn
+gunicorn
